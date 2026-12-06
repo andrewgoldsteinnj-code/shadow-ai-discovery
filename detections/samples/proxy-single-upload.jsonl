@@ -1,0 +1,1 @@
+{"time": "2026-11-17T15:12:20", "src_ip": "10.20.0.27", "dst_ip": "203.0.113.10", "cs-host": "gemini.google.com", "cs-method": "POST", "c-uri": "https://gemini.google.com/upload", "cs-bytes": 260000, "sc-bytes": 2800, "sc-status": 200, "c-useragent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"}

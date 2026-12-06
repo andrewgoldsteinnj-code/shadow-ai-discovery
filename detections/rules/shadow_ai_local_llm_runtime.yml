@@ -1,0 +1,36 @@
+title: Local LLM Runtime Started On A Windows Endpoint
+id: 9c8a13eb-2688-4961-aa59-02cfc3187e6a
+status: experimental
+description: |
+  A program that serves language models on the local machine started. These
+  runtimes often open an HTTP API on localhost (Ollama listens on
+  127.0.0.1:11434 by default) that any local process can call, and some users
+  change it to listen on the whole network. Check who installed it, which
+  models it has and what address it listens on.
+  Image names were taken from each project's install documentation or release
+  files on 2026-12-06 and have not been tested on installed copies.
+  NIST SP 800-53 CM-11, CM-7. NIST CSF 2.0 ID.AM-02, DE.CM-09.
+author: Claude Code, reviewed by Andrew Goldstein
+date: 2026-12-06
+tags:
+  - detection.threat-hunting
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+      - '\ollama.exe'
+      - '\ollama app.exe'
+      - '\LM Studio.exe'
+      - '\lms.exe'
+      - '\llama-server.exe'
+      - '\koboldcpp.exe'
+  condition: selection
+fields:
+  - Image
+  - CommandLine
+  - User
+falsepositives:
+  - Approved local model use (add a filter for those hosts or users)
+level: medium

@@ -1,0 +1,41 @@
+title: AI Model Weights Downloaded From A Public Hub
+id: a62838b4-1ff1-4b96-bee1-3ef0ffc421b3
+status: experimental
+description: |
+  A host downloaded model weight files from Hugging Face, or pulled a model
+  from the Ollama registry. Someone is about to run a model locally. A local
+  model keeps data in the building, which is good, but it is unreviewed
+  software, and model files from public hubs have carried malicious code
+  (pickle files in particular).
+  Hugging Face file downloads use the /resolve/ path; Ollama pulls use the
+  registry's /v2/ blob API. Both patterns come from public documentation and
+  have not been checked against a live capture (README, known limits).
+  NIST SP 800-53 CM-11, CM-7. NIST CSF 2.0 PR.PS-02.
+author: Claude Code, reviewed by Andrew Goldstein
+date: 2026-12-06
+tags:
+  - detection.threat-hunting
+logsource:
+  category: proxy
+detection:
+  selection_hf:
+    cs-host: huggingface.co
+    c-uri|contains: '/resolve/'
+    c-uri|endswith:
+      - '.gguf'
+      - '.safetensors'
+      - '.bin'
+      - '.pt'
+      - '.pth'
+      - '.ckpt'
+      - '.onnx'
+  selection_ollama:
+    cs-host: registry.ollama.ai
+    c-uri|contains: '/blobs/'
+  condition: 1 of selection_*
+fields:
+  - src_ip
+  - c-uri
+falsepositives:
+  - Approved data science or development work
+level: medium

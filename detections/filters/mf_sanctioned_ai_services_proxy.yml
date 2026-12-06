@@ -1,0 +1,21 @@
+title: Sanctioned AI Services (Proxy Rules)
+id: e0388a38-09fa-4ebb-a3ba-82b4f24bb2c9
+description: |
+  The organization's approved AI services. Traffic to them does not raise the
+  proxy rules. Add a host here only after its intake form is approved and it
+  is in policy/approved-ai-tools-register.csv; a test checks the three lists
+  agree. This copy is the sample organization's (Northfield Bookkeeping,
+  fictional), which approved Microsoft Copilot under its Microsoft 365 plan.
+author: Claude Code, reviewed by Andrew Goldstein
+date: 2026-12-06
+logsource:
+  category: proxy
+filter:
+  rules:
+    - 40595c43-a898-4274-870a-5e95b7543a95 # Web Visit To A Generative AI Chat Service
+    - 91dad6e7-39db-4a24-af47-31f27a6b69ef # Large Upload To A Generative AI Service
+    - 10754f5a-e1aa-49eb-86d1-fc311c8241d3 # Direct Call To A Generative AI Model API
+  selection:
+    cs-host:
+      - copilot.microsoft.com
+  condition: not selection

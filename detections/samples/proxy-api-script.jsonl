@@ -1,0 +1,2 @@
+{"time": "2026-11-17T11:15:00", "src_ip": "10.20.0.28", "dst_ip": "203.0.113.10", "cs-host": "api.openai.com", "cs-method": "POST", "c-uri": "https://api.openai.com/v1/chat/completions", "cs-bytes": 3500, "sc-bytes": 4100, "sc-status": 200, "c-useragent": "python-httpx/0.28.1"}
+{"time": "2026-11-17T11:15:09", "src_ip": "10.20.0.28", "dst_ip": "203.0.113.10", "cs-host": "api.openai.com", "cs-method": "POST", "c-uri": "https://api.openai.com/v1/chat/completions", "cs-bytes": 3700, "sc-bytes": 3900, "sc-status": 200, "c-useragent": "python-httpx/0.28.1"}

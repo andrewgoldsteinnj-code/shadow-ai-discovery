@@ -1,0 +1,42 @@
+name: Shadow AI kit additions to the sentinel_asim pipeline
+# Runs before sentinel_asim (priority 10). Points the proxy and DNS rules at
+# the unifying ASIM parsers, _Im_WebSession and _Im_Dns. With a table name it
+# does not know, sentinel_asim maps no fields, so this file maps them all.
+# Field names are from the ASIM Web Session, Network Session and DNS schema
+# references on Microsoft Learn (DECISIONS D6).
+priority: 5
+transformations:
+  - id: dns_table
+    type: set_state
+    key: query_table
+    val: _Im_Dns
+    rule_conditions:
+      - type: logsource
+        category: dns
+  - id: dns_fields
+    type: field_name_mapping
+    mapping:
+      query: DnsQuery
+      src_ip: SrcIpAddr
+    rule_conditions:
+      - type: logsource
+        category: dns
+  - id: web_table
+    type: set_state
+    key: query_table
+    val: _Im_WebSession
+    rule_conditions:
+      - type: logsource
+        category: proxy
+  - id: web_fields
+    type: field_name_mapping
+    mapping:
+      cs-host: HttpHost
+      cs-method: HttpRequestMethod
+      cs-bytes: SrcBytes
+      c-uri: Url
+      c-useragent: HttpUserAgent
+      src_ip: SrcIpAddr
+    rule_conditions:
+      - type: logsource
+        category: proxy

@@ -1,0 +1,2 @@
+{"time": "2026-11-17T17:02:00", "Image": "C:\\Users\\mlee\\AppData\\Local\\Programs\\Ollama\\ollama app.exe", "CommandLine": "\"ollama app.exe\"", "ParentImage": "C:\\Windows\\explorer.exe", "User": "NORTHFIELD\\mlee"}
+{"time": "2026-11-17T17:02:01", "Image": "C:\\Users\\mlee\\AppData\\Local\\Programs\\Ollama\\ollama.exe", "CommandLine": "\"ollama.exe\" serve", "ParentImage": "C:\\Users\\mlee\\AppData\\Local\\Programs\\Ollama\\ollama app.exe", "User": "NORTHFIELD\\mlee"}

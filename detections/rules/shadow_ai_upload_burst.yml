@@ -1,0 +1,23 @@
+title: Three Or More Large Uploads To AI Services In One Hour
+id: 4fb8c178-ca14-44b7-b88f-97724166d288
+status: experimental
+description: |
+  The same client made three or more large uploads to unsanctioned generative
+  AI services within an hour. One upload can be a single document; several in
+  a row look like a batch of files or a whole folder going through a tool
+  nobody approved. Talk to the user the same day.
+  OWASP LLM02:2025 Sensitive Information Disclosure. NIST SP 800-53 SI-4.
+author: Claude Code, reviewed by Andrew Goldstein
+date: 2026-12-06
+correlation:
+  type: event_count
+  rules:
+    - shadow_ai_large_upload
+  group-by:
+    - src_ip
+  timespan: 1h
+  condition:
+    gte: 3
+falsepositives:
+  - One user working through a set of public documents in an approved way
+level: high

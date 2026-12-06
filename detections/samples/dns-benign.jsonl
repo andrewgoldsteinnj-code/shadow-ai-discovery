@@ -1,0 +1,4 @@
+{"time": "2026-11-17T08:00:01", "src_ip": "10.20.0.21", "query": "portal.northfield.example", "record_type": "A"}
+{"time": "2026-11-17T08:00:03", "src_ip": "10.20.0.21", "query": "outlook.office.com", "record_type": "A"}
+{"time": "2026-11-17T09:44:50", "src_ip": "10.20.0.23", "query": "copilot.microsoft.com", "record_type": "A"}
+{"time": "2026-11-17T10:15:00", "src_ip": "10.20.0.22", "query": "www.irs.gov", "record_type": "A"}
