@@ -1,0 +1,4 @@
+tool,vendor,hosts,status,data_allowed,account,intake_id,decided_on,review_by,conditions
+Microsoft Copilot,Microsoft,copilot.microsoft.com,approved,Confidential,Work account (Microsoft 365 Business),NB-2026-001,2026-11-03,2027-05-03,Sign in with the work account only. No Restricted data.
+ChatGPT,OpenAI,chatgpt.com chat.openai.com,under_review,,,NB-2026-004,,,Found by the proxy hunt in week 1. Personal accounts in use. Waiting on a business plan quote and a vendor review.
+Ollama,Ollama,registry.ollama.ai,denied,,,NB-2026-005,2026-11-20,2027-03-01,No business need on bookkeeping workstations. Ask again with a use case.

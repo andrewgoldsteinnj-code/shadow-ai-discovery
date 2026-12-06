@@ -1,0 +1,45 @@
+title: Web Visit To A Generative AI Chat Service
+id: 40595c43-a898-4274-870a-5e95b7543a95
+status: experimental
+description: |
+  A user's browser reached a public generative AI chat service. On its own this
+  is not an incident. It is the inventory signal: run it as a hunt for two weeks
+  to learn which AI tools staff already use, then send each one through the
+  intake form (policy/ai-tool-intake-form.md). Services the organization has
+  approved go in the global filter detections/filters/mf_sanctioned_ai_services_proxy.yml
+  and stop raising this rule.
+  NIST AI RMF GOVERN 1.6. NIST SP 800-53 CM-8, AC-20. NIST CSF 2.0 ID.AM-02.
+references:
+  - https://github.com/andrewgoldsteinnj-code/shadow-ai-discovery/blob/main/docs/playbook.md
+author: Claude Code, reviewed by Andrew Goldstein
+date: 2026-12-06
+tags:
+  - detection.threat-hunting
+logsource:
+  category: proxy
+detection:
+  selection:
+    cs-host:
+      - chatgpt.com
+      - chat.openai.com
+      - claude.ai
+      - gemini.google.com
+      - copilot.microsoft.com
+      - perplexity.ai
+      - www.perplexity.ai
+      - chat.deepseek.com
+      - chat.mistral.ai
+      - grok.com
+      - meta.ai
+      - www.meta.ai
+      - poe.com
+      - character.ai
+  condition: selection
+fields:
+  - src_ip
+  - cs-host
+  - c-useragent
+falsepositives:
+  - Staff reading a news story or vendor page that links to the service
+  - An approved service that has not been added to the sanctioned filter yet
+level: low

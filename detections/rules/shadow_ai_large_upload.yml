@@ -1,0 +1,61 @@
+title: Large Upload To A Generative AI Service
+id: 91dad6e7-39db-4a24-af47-31f27a6b69ef
+name: shadow_ai_large_upload
+status: experimental
+description: |
+  A client sent at least 200,000 bytes in one POST to a generative AI chat
+  service or model API. That size is past a typed question: it is usually a
+  pasted document, a spreadsheet or a file upload. Check what was sent and
+  whether the data class is allowed in that tool (policy section 4).
+  The 200,000 byte cut-off is a judgment call and has not been tuned on real traffic.
+  cs-bytes follows the W3C extended log format, where it is the bytes the
+  client sent to the server (see DECISIONS D4).
+  OWASP LLM02:2025 Sensitive Information Disclosure. NIST SP 800-53 SI-4, AC-20.
+references:
+  - https://github.com/andrewgoldsteinnj-code/shadow-ai-discovery/blob/main/docs/playbook.md
+author: Claude Code, reviewed by Andrew Goldstein
+date: 2026-12-06
+tags:
+  - detection.threat-hunting
+logsource:
+  category: proxy
+detection:
+  selection_host:
+    cs-host:
+      - chatgpt.com
+      - chat.openai.com
+      - claude.ai
+      - gemini.google.com
+      - copilot.microsoft.com
+      - perplexity.ai
+      - www.perplexity.ai
+      - chat.deepseek.com
+      - chat.mistral.ai
+      - grok.com
+      - meta.ai
+      - www.meta.ai
+      - poe.com
+      - character.ai
+      - api.openai.com
+      - api.anthropic.com
+      - generativelanguage.googleapis.com
+      - api.mistral.ai
+      - api.deepseek.com
+      - api.groq.com
+      - openrouter.ai
+      - api.cohere.com
+      - api.together.xyz
+      - api.x.ai
+      - api.perplexity.ai
+  selection_upload:
+    cs-method: POST
+    cs-bytes|gte: 200000
+  condition: selection_host and selection_upload
+fields:
+  - src_ip
+  - cs-host
+  - cs-bytes
+falsepositives:
+  - A long conversation where the client resends earlier turns
+  - An approved tool used as intended (add it to the sanctioned filter)
+level: medium

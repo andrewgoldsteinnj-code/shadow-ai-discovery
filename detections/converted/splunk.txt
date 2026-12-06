@@ -1,0 +1,26 @@
+### detections/rules/shadow_ai_chat_service.yml
+("cs-host" IN ("chatgpt.com", "chat.openai.com", "claude.ai", "gemini.google.com", "copilot.microsoft.com", "perplexity.ai", "www.perplexity.ai", "chat.deepseek.com", "chat.mistral.ai", "grok.com", "meta.ai", "www.meta.ai", "poe.com", "character.ai")) NOT "cs-host"="copilot.microsoft.com" | table src_ip,cs-host,c-useragent
+
+### detections/rules/shadow_ai_large_upload.yml
+("cs-host" IN ("chatgpt.com", "chat.openai.com", "claude.ai", "gemini.google.com", "copilot.microsoft.com", "perplexity.ai", "www.perplexity.ai", "chat.deepseek.com", "chat.mistral.ai", "grok.com", "meta.ai", "www.meta.ai", "poe.com", "character.ai", "api.openai.com", "api.anthropic.com", "generativelanguage.googleapis.com", "api.mistral.ai", "api.deepseek.com", "api.groq.com", "openrouter.ai", "api.cohere.com", "api.together.xyz", "api.x.ai", "api.perplexity.ai")) "cs-method"="POST" "cs-bytes">=200000 NOT "cs-host"="copilot.microsoft.com" | table src_ip,cs-host,cs-bytes
+
+### detections/rules/shadow_ai_local_llm_runtime.yml
+Image IN ("*\\ollama.exe", "*\\ollama app.exe", "*\\LM Studio.exe", "*\\lms.exe", "*\\llama-server.exe", "*\\koboldcpp.exe") | table Image,CommandLine,User
+
+### detections/rules/shadow_ai_model_api.yml
+("cs-host" IN ("api.openai.com", "api.anthropic.com", "generativelanguage.googleapis.com", "api.mistral.ai", "api.deepseek.com", "api.groq.com", "openrouter.ai", "api.cohere.com", "api.together.xyz", "api.x.ai", "api.perplexity.ai")) NOT "cs-host"="copilot.microsoft.com" | table src_ip,cs-host,c-useragent
+
+### detections/rules/shadow_ai_model_download.yml
+("cs-host"="huggingface.co" "c-uri"="*/resolve/*" ("c-uri" IN ("*.gguf", "*.safetensors", "*.bin", "*.pt", "*.pth", "*.ckpt", "*.onnx"))) OR ("cs-host"="registry.ollama.ai" "c-uri"="*/blobs/*") | table src_ip,c-uri
+
+### detections/rules/shadow_ai_service_dns.yml
+(query IN ("chatgpt.com", "chat.openai.com", "claude.ai", "gemini.google.com", "copilot.microsoft.com", "perplexity.ai", "www.perplexity.ai", "chat.deepseek.com", "chat.mistral.ai", "grok.com", "meta.ai", "www.meta.ai", "poe.com", "character.ai", "api.openai.com", "api.anthropic.com", "generativelanguage.googleapis.com", "api.mistral.ai", "api.deepseek.com", "api.groq.com", "openrouter.ai", "api.cohere.com", "api.together.xyz", "api.x.ai", "api.perplexity.ai")) NOT query="copilot.microsoft.com" NOT query="copilot.microsoft.com" | table src_ip,query
+
+### detections/rules/shadow_ai_upload_burst.yml (correlation; first query is the base rule)
+("cs-host" IN ("chatgpt.com", "chat.openai.com", "claude.ai", "gemini.google.com", "copilot.microsoft.com", "perplexity.ai", "www.perplexity.ai", "chat.deepseek.com", "chat.mistral.ai", "grok.com", "meta.ai", "www.meta.ai", "poe.com", "character.ai", "api.openai.com", "api.anthropic.com", "generativelanguage.googleapis.com", "api.mistral.ai", "api.deepseek.com", "api.groq.com", "openrouter.ai", "api.cohere.com", "api.together.xyz", "api.x.ai", "api.perplexity.ai")) "cs-method"="POST" "cs-bytes">=200000 NOT "cs-host"="copilot.microsoft.com"
+
+| bin _time span=1h
+| stats count as event_count values("cs-host") as "cs-host" values("cs-bytes") as "cs-bytes" by _time src_ip
+
+| search event_count >= 3
+

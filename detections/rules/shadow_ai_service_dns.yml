@@ -1,0 +1,52 @@
+title: DNS Lookup Of A Generative AI Service
+id: 5653a06a-9c50-4a51-8084-13ecb27b51a7
+status: experimental
+description: |
+  A device looked up a generative AI chat service or model API. This is the
+  same inventory signal as the proxy rules, for small offices that have DNS
+  logs (from a DNS filtering service, a firewall or a Pi-hole) but no web
+  proxy. It cannot see uploads or the user, only the device.
+  Approved services go in detections/filters/mf_sanctioned_ai_services_dns.yml.
+  NIST AI RMF GOVERN 1.6. NIST SP 800-53 CM-8, SI-4. NIST CSF 2.0 ID.AM-02, DE.CM-01.
+author: Claude Code, reviewed by Andrew Goldstein
+date: 2026-12-06
+tags:
+  - detection.threat-hunting
+logsource:
+  category: dns
+detection:
+  selection:
+    query:
+      - chatgpt.com
+      - chat.openai.com
+      - claude.ai
+      - gemini.google.com
+      - copilot.microsoft.com
+      - perplexity.ai
+      - www.perplexity.ai
+      - chat.deepseek.com
+      - chat.mistral.ai
+      - grok.com
+      - meta.ai
+      - www.meta.ai
+      - poe.com
+      - character.ai
+      - api.openai.com
+      - api.anthropic.com
+      - generativelanguage.googleapis.com
+      - api.mistral.ai
+      - api.deepseek.com
+      - api.groq.com
+      - openrouter.ai
+      - api.cohere.com
+      - api.together.xyz
+      - api.x.ai
+      - api.perplexity.ai
+  condition: selection
+fields:
+  - src_ip
+  - query
+falsepositives:
+  - Link previews in chat or email apps that resolve a pasted link
+  - Browsers prefetching a link on a page
+level: low

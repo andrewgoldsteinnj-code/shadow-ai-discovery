@@ -1,0 +1,28 @@
+host,kind,service
+chatgpt.com,chat,ChatGPT (OpenAI)
+chat.openai.com,chat,ChatGPT (OpenAI) old hostname
+claude.ai,chat,Claude (Anthropic)
+gemini.google.com,chat,Gemini (Google)
+copilot.microsoft.com,chat,Microsoft Copilot
+perplexity.ai,chat,Perplexity
+www.perplexity.ai,chat,Perplexity
+chat.deepseek.com,chat,DeepSeek
+chat.mistral.ai,chat,Le Chat (Mistral)
+grok.com,chat,Grok (xAI)
+meta.ai,chat,Meta AI
+www.meta.ai,chat,Meta AI
+poe.com,chat,Poe (Quora)
+character.ai,chat,Character.AI
+api.openai.com,api,OpenAI API
+api.anthropic.com,api,Anthropic API
+generativelanguage.googleapis.com,api,Gemini API (Google)
+api.mistral.ai,api,Mistral API
+api.deepseek.com,api,DeepSeek API
+api.groq.com,api,Groq API
+openrouter.ai,api,OpenRouter
+api.cohere.com,api,Cohere API
+api.together.xyz,api,Together AI API
+api.x.ai,api,xAI API
+api.perplexity.ai,api,Perplexity API
+huggingface.co,model,Hugging Face Hub (model files)
+registry.ollama.ai,model,Ollama model registry

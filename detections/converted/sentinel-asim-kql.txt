@@ -1,0 +1,24 @@
+### detections/rules/shadow_ai_chat_service.yml
+_Im_WebSession
+| where (HttpHost in~ ("chatgpt.com", "chat.openai.com", "claude.ai", "gemini.google.com", "copilot.microsoft.com", "perplexity.ai", "www.perplexity.ai", "chat.deepseek.com", "chat.mistral.ai", "grok.com", "meta.ai", "www.meta.ai", "poe.com", "character.ai")) and (not(HttpHost =~ "copilot.microsoft.com"))
+
+### detections/rules/shadow_ai_large_upload.yml
+_Im_WebSession
+| where ((HttpHost in~ ("chatgpt.com", "chat.openai.com", "claude.ai", "gemini.google.com", "copilot.microsoft.com", "perplexity.ai", "www.perplexity.ai", "chat.deepseek.com", "chat.mistral.ai", "grok.com", "meta.ai", "www.meta.ai", "poe.com", "character.ai", "api.openai.com", "api.anthropic.com", "generativelanguage.googleapis.com", "api.mistral.ai", "api.deepseek.com", "api.groq.com", "openrouter.ai", "api.cohere.com", "api.together.xyz", "api.x.ai", "api.perplexity.ai")) and (HttpRequestMethod =~ "POST" and SrcBytes >= 200000)) and (not(HttpHost =~ "copilot.microsoft.com"))
+
+### detections/rules/shadow_ai_local_llm_runtime.yml
+imProcessCreate
+| where TargetProcessName endswith "\\ollama.exe" or TargetProcessName endswith "\\ollama app.exe" or TargetProcessName endswith "\\LM Studio.exe" or TargetProcessName endswith "\\lms.exe" or TargetProcessName endswith "\\llama-server.exe" or TargetProcessName endswith "\\koboldcpp.exe"
+
+### detections/rules/shadow_ai_model_api.yml
+_Im_WebSession
+| where (HttpHost in~ ("api.openai.com", "api.anthropic.com", "generativelanguage.googleapis.com", "api.mistral.ai", "api.deepseek.com", "api.groq.com", "openrouter.ai", "api.cohere.com", "api.together.xyz", "api.x.ai", "api.perplexity.ai")) and (not(HttpHost =~ "copilot.microsoft.com"))
+
+### detections/rules/shadow_ai_model_download.yml
+_Im_WebSession
+| where (HttpHost =~ "huggingface.co" and Url contains "/resolve/" and (Url endswith ".gguf" or Url endswith ".safetensors" or Url endswith ".bin" or Url endswith ".pt" or Url endswith ".pth" or Url endswith ".ckpt" or Url endswith ".onnx")) or (HttpHost =~ "registry.ollama.ai" and Url contains "/blobs/")
+
+### detections/rules/shadow_ai_service_dns.yml
+_Im_Dns
+| where ((DnsQuery in~ ("chatgpt.com", "chat.openai.com", "claude.ai", "gemini.google.com", "copilot.microsoft.com", "perplexity.ai", "www.perplexity.ai", "chat.deepseek.com", "chat.mistral.ai", "grok.com", "meta.ai", "www.meta.ai", "poe.com", "character.ai", "api.openai.com", "api.anthropic.com", "generativelanguage.googleapis.com", "api.mistral.ai", "api.deepseek.com", "api.groq.com", "openrouter.ai", "api.cohere.com", "api.together.xyz", "api.x.ai", "api.perplexity.ai")) and (not(DnsQuery =~ "copilot.microsoft.com"))) and (not(DnsQuery =~ "copilot.microsoft.com"))
+

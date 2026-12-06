@@ -1,0 +1,38 @@
+title: Direct Call To A Generative AI Model API
+id: 10754f5a-e1aa-49eb-86d1-fc311c8241d3
+status: experimental
+description: |
+  A host called a model provider's API directly. Browsers rarely do this, so
+  it usually means a script, a plugin, a desktop tool or an AI feature inside
+  another app, running with an API key someone created outside any review.
+  Find the process and the key owner, and check where the key is stored.
+  NIST SP 800-53 CM-11, AC-20, SA-9. NIST CSF 2.0 ID.AM-02, ID.AM-04.
+author: Claude Code, reviewed by Andrew Goldstein
+date: 2026-12-06
+tags:
+  - detection.threat-hunting
+logsource:
+  category: proxy
+detection:
+  selection:
+    cs-host:
+      - api.openai.com
+      - api.anthropic.com
+      - generativelanguage.googleapis.com
+      - api.mistral.ai
+      - api.deepseek.com
+      - api.groq.com
+      - openrouter.ai
+      - api.cohere.com
+      - api.together.xyz
+      - api.x.ai
+      - api.perplexity.ai
+  condition: selection
+fields:
+  - src_ip
+  - cs-host
+  - c-useragent
+falsepositives:
+  - Approved integrations (list them in the sanctioned filter)
+  - Developers testing with their own keys on a sanctioned build host
+level: medium

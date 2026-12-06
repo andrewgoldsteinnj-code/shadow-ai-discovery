@@ -1,0 +1,23 @@
+### detections/rules/shadow_ai_chat_service.yml
+from * metadata _id, _index, _version | where (`cs-host` in ("chatgpt.com", "chat.openai.com", "claude.ai", "gemini.google.com", "copilot.microsoft.com", "perplexity.ai", "www.perplexity.ai", "chat.deepseek.com", "chat.mistral.ai", "grok.com", "meta.ai", "www.meta.ai", "poe.com", "character.ai")) and not `cs-host`=="copilot.microsoft.com"
+
+### detections/rules/shadow_ai_large_upload.yml
+from * metadata _id, _index, _version | where (`cs-host` in ("chatgpt.com", "chat.openai.com", "claude.ai", "gemini.google.com", "copilot.microsoft.com", "perplexity.ai", "www.perplexity.ai", "chat.deepseek.com", "chat.mistral.ai", "grok.com", "meta.ai", "www.meta.ai", "poe.com", "character.ai", "api.openai.com", "api.anthropic.com", "generativelanguage.googleapis.com", "api.mistral.ai", "api.deepseek.com", "api.groq.com", "openrouter.ai", "api.cohere.com", "api.together.xyz", "api.x.ai", "api.perplexity.ai")) and `cs-method`=="POST" and `cs-bytes`>=200000 and not `cs-host`=="copilot.microsoft.com"
+
+### detections/rules/shadow_ai_local_llm_runtime.yml
+from * metadata _id, _index, _version | where ends_with(Image, "\\ollama.exe") or ends_with(Image, "\\ollama app.exe") or ends_with(Image, "\\LM Studio.exe") or ends_with(Image, "\\lms.exe") or ends_with(Image, "\\llama-server.exe") or ends_with(Image, "\\koboldcpp.exe")
+
+### detections/rules/shadow_ai_model_api.yml
+from * metadata _id, _index, _version | where (`cs-host` in ("api.openai.com", "api.anthropic.com", "generativelanguage.googleapis.com", "api.mistral.ai", "api.deepseek.com", "api.groq.com", "openrouter.ai", "api.cohere.com", "api.together.xyz", "api.x.ai", "api.perplexity.ai")) and not `cs-host`=="copilot.microsoft.com"
+
+### detections/rules/shadow_ai_model_download.yml
+from * metadata _id, _index, _version | where `cs-host`=="huggingface.co" and `c-uri` like "*/resolve/*" and (ends_with(`c-uri`, ".gguf") or ends_with(`c-uri`, ".safetensors") or ends_with(`c-uri`, ".bin") or ends_with(`c-uri`, ".pt") or ends_with(`c-uri`, ".pth") or ends_with(`c-uri`, ".ckpt") or ends_with(`c-uri`, ".onnx")) or `cs-host`=="registry.ollama.ai" and `c-uri` like "*/blobs/*"
+
+### detections/rules/shadow_ai_service_dns.yml
+from * metadata _id, _index, _version | where (query in ("chatgpt.com", "chat.openai.com", "claude.ai", "gemini.google.com", "copilot.microsoft.com", "perplexity.ai", "www.perplexity.ai", "chat.deepseek.com", "chat.mistral.ai", "grok.com", "meta.ai", "www.meta.ai", "poe.com", "character.ai", "api.openai.com", "api.anthropic.com", "generativelanguage.googleapis.com", "api.mistral.ai", "api.deepseek.com", "api.groq.com", "openrouter.ai", "api.cohere.com", "api.together.xyz", "api.x.ai", "api.perplexity.ai")) and not query=="copilot.microsoft.com" and not query=="copilot.microsoft.com"
+
+### detections/rules/shadow_ai_upload_burst.yml (correlation; first query is the base rule)
+from * metadata _id, _index, _version | where (`cs-host` in ("chatgpt.com", "chat.openai.com", "claude.ai", "gemini.google.com", "copilot.microsoft.com", "perplexity.ai", "www.perplexity.ai", "chat.deepseek.com", "chat.mistral.ai", "grok.com", "meta.ai", "www.meta.ai", "poe.com", "character.ai", "api.openai.com", "api.anthropic.com", "generativelanguage.googleapis.com", "api.mistral.ai", "api.deepseek.com", "api.groq.com", "openrouter.ai", "api.cohere.com", "api.together.xyz", "api.x.ai", "api.perplexity.ai")) and `cs-method`=="POST" and `cs-bytes`>=200000 and not `cs-host`=="copilot.microsoft.com"
+| eval timebucket=date_trunc(1hours, @timestamp) | stats event_count=count(), `cs-host`=values(`cs-host`), `cs-bytes`=values(`cs-bytes`) by timebucket, src_ip
+| where event_count >= 3
+

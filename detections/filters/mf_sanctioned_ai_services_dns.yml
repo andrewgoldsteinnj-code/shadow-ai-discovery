@@ -1,0 +1,16 @@
+title: Sanctioned AI Services (DNS Rule)
+id: 1b0cafb2-05dc-4512-b30d-22fedd84e713
+description: |
+  The same approved services as mf_sanctioned_ai_services_proxy.yml, for the
+  DNS rule, which uses the query field instead of cs-host.
+author: Claude Code, reviewed by Andrew Goldstein
+date: 2026-12-06
+logsource:
+  category: dns
+filter:
+  rules:
+    - 5653a06a-9c50-4a51-8084-13ecb27b51a7 # DNS Lookup Of A Generative AI Service
+  selection:
+    query:
+      - copilot.microsoft.com
+  condition: not selection
