@@ -23,3 +23,6 @@ Unsanctioned AI use is usually not an adversary technique. Tagging uploads as ex
 
 ## D8: thresholds are judgment calls (Dec 6)
 200,000 bytes for one upload, three uploads in one hour for the burst. Neither has been tuned on real traffic. Both are one line to change.
+
+## D9: a recorded demo, built like the other portfolio demos (Dec 8)
+`demo/` holds a captioned video with a synthetic voice and a click-through page. The terminal in the video replays `demo/build/session.json`, written by `demo/build/capture.py` from the Sigma matcher run over the hand-written sample logs, with `pytest` for the test count. `record.mjs` stops if the file no longer matches the narration. The voice is Kokoro af_heart; `narrate.py` refuses any model or voice file whose SHA-256 differs from the vetting report. Labels kept: the logs are synthetic, the rules have not run on real traffic or in a live SIEM, and the voice is synthetic. The demo page has its own security policy (no network, no storage, no third-party scripts).
