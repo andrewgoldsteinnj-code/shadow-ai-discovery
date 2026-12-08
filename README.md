@@ -27,6 +27,7 @@ The worked example is Northfield Bookkeeping, a fictional 14-person firm that al
 | [policy/ai-tool-intake-form.md](policy/ai-tool-intake-form.md) | Intake form with a triage table for the reviewer |
 | [policy/approved-ai-tools-register.csv](policy/approved-ai-tools-register.csv) | The sample organization's register |
 | [docs/playbook.md](docs/playbook.md) | The first 30 days, and triage for each rule |
+| [demo/](demo/) | A recorded walkthrough: captioned video with a synthetic voice, and a click-through page |
 | [docs/framework-mapping.md](docs/framework-mapping.md) | NIST AI RMF, SP 800-53, CSF 2.0 and OWASP mapping, with what was checked |
 
 ## Run the tests

@@ -1,0 +1,127 @@
+{
+ "samples": {
+  "dns-benign": {
+   "events": 4,
+   "with_filters": {},
+   "without_filters": {
+    "shadow_ai_service_dns": 1
+   }
+  },
+  "dns-shadow": {
+   "events": 4,
+   "with_filters": {
+    "shadow_ai_service_dns": 3
+   },
+   "without_filters": {
+    "shadow_ai_service_dns": 4
+   }
+  },
+  "process-benign": {
+   "events": 3,
+   "with_filters": {},
+   "without_filters": {}
+  },
+  "process-local-llm": {
+   "events": 2,
+   "with_filters": {
+    "shadow_ai_local_llm_runtime": 2
+   },
+   "without_filters": {
+    "shadow_ai_local_llm_runtime": 2
+   }
+  },
+  "proxy-api-script": {
+   "events": 2,
+   "with_filters": {
+    "shadow_ai_model_api": 2
+   },
+   "without_filters": {
+    "shadow_ai_model_api": 2
+   }
+  },
+  "proxy-benign": {
+   "events": 6,
+   "with_filters": {},
+   "without_filters": {
+    "shadow_ai_chat_service": 2,
+    "shadow_ai_large_upload": 1
+   }
+  },
+  "proxy-model-download": {
+   "events": 3,
+   "with_filters": {
+    "shadow_ai_model_download": 2
+   },
+   "without_filters": {
+    "shadow_ai_model_download": 2
+   }
+  },
+  "proxy-paste-upload": {
+   "events": 4,
+   "with_filters": {
+    "shadow_ai_chat_service": 4,
+    "shadow_ai_large_upload": 3,
+    "shadow_ai_upload_burst": 1
+   },
+   "without_filters": {
+    "shadow_ai_chat_service": 4,
+    "shadow_ai_large_upload": 3,
+    "shadow_ai_upload_burst": 1
+   }
+  },
+  "proxy-shadow-chat": {
+   "events": 3,
+   "with_filters": {
+    "shadow_ai_chat_service": 3
+   },
+   "without_filters": {
+    "shadow_ai_chat_service": 3
+   }
+  },
+  "proxy-single-upload": {
+   "events": 1,
+   "with_filters": {
+    "shadow_ai_chat_service": 1,
+    "shadow_ai_large_upload": 1
+   },
+   "without_filters": {
+    "shadow_ai_chat_service": 1,
+    "shadow_ai_large_upload": 1
+   }
+  }
+ },
+ "register": [
+  {
+   "tool": "Microsoft Copilot",
+   "status": "approved",
+   "hosts": "copilot.microsoft.com",
+   "intake_id": "NB-2026-001"
+  },
+  {
+   "tool": "ChatGPT",
+   "status": "under_review",
+   "hosts": "chatgpt.com chat.openai.com",
+   "intake_id": "NB-2026-004"
+  },
+  {
+   "tool": "Ollama",
+   "status": "denied",
+   "hosts": "registry.ollama.ai",
+   "intake_id": "NB-2026-005"
+  }
+ ],
+ "rules": [
+  "shadow_ai_chat_service",
+  "shadow_ai_large_upload",
+  "shadow_ai_local_llm_runtime",
+  "shadow_ai_model_api",
+  "shadow_ai_model_download",
+  "shadow_ai_service_dns",
+  "shadow_ai_upload_burst"
+ ],
+ "tests": {
+  "line": "44 passed in 0.34s",
+  "passed": 44,
+  "code": 0
+ }
+}

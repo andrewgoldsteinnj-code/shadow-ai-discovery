@@ -4,3 +4,7 @@
 .claude/settings.local.json
 __pycache__/
 .pytest_cache/
+
+# Demo build output
+demo/build/audio/
+demo/build/timeline.json
