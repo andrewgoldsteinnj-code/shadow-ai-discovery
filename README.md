@@ -56,3 +56,7 @@ The tests run every rule on every sample log, with and without the filters, and 
 - **Thresholds are untuned** (DECISIONS D8). Splunk and Elastic correlations use fixed one-hour buckets, while the test matcher uses a sliding window, so a burst that crosses an hour boundary can be missed in the SIEM.
 - **Not legal advice.** The policy is a template. Check it against the laws and contracts that apply.
 - Framework mappings were checked on 2026-12-06 to the level stated in docs/framework-mapping.md.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
