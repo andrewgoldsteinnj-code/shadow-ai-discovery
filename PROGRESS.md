@@ -12,3 +12,8 @@
 
 ## 2026-12-16: browser rule tester
 - Added `web/` (DECISIONS D10): the seven rules run on sample or edited log lines in a page, with the filters switchable. `tests/test_web_parity.py` checks the JavaScript against the Python matcher on 5,000+ edited events and time windows.
+
+## 2026-12-29: local check script and shared CI scans
+- Added `scripts/check.sh` (the rendered copy from appsec-pipeline) and `.appsec-check.env`, so tests, the secret scan, the dependency scan and Semgrep run locally with the same pins as CI (DECISIONS D11).
+- CI now calls the shared appsec workflow, pinned to a commit, instead of its own gitleaks job. Two new hygiene tests check it.
+- No change to rules, filters, policy or the page.
